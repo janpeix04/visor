@@ -15,5 +15,20 @@ class Settings(BaseSettings):
     API_VERSION: str = "0.1.0"
     API_PREFIX: str = "/api"
 
+    # driver://user:pass@localhost/dbname
+    POSTGRES_DRIVER: str = "postgresql+asyncpg"
+    POSTGRES_USER: str
+    POSTGRES_PASSWORD: str
+    POSTGRES_HOST: str = "localhost"
+    POSTGRES_PORT: int = 5433
+    POSTGRES_DB: str
+
+    @property
+    def DATABASE_URL(self) -> str:
+        return (
+            f"{self.POSTGRES_DRIVER}://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
+            f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        )
+
 
 settings = Settings()
