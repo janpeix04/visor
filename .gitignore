@@ -1,0 +1,15 @@
+__pycache__/
+*.py[oc]
+build/
+email_templates/build/
+dist/
+wheels/
+*.egg-info
+.venv
+
+# Environment
+.env
+client_secret*.json
+
+# Database data
+data/postgis/
