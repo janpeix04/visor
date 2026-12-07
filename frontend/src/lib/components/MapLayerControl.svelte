@@ -1,25 +1,17 @@
 <script lang="ts">
 	import type { LayerGroup, Map as LeafletMap, TileLayer } from 'leaflet';
 	import Icon from './Icon.svelte';
+	import {
+		mapLayers as layers,
+		selectedMapLayer,
+		type MapLayerId
+	} from '#lib/stores/userPreferences.ts';
 
 	let { map }: { map: LeafletMap } = $props();
 
-	let selected = $state<'osm' | 'ortho'>('osm');
+	const selected = $derived($selectedMapLayer);
 	let open = $state(false);
 	let root = $state<HTMLElement>();
-
-	const layers = [
-		{
-			id: 'osm',
-			label: 'Map',
-			image: '/layers/osm.png'
-		},
-		{
-			id: 'ortho',
-			label: 'Orthophoto',
-			image: '/layers/ortho.png'
-		}
-	] as const;
 
 	let osmLayer: TileLayer;
 	let orthoLayer: LayerGroup;
@@ -53,22 +45,25 @@
 			}
 		);
 		orthoLayer = L.layerGroup([worldImagery, icgcOrtho]);
-		osmLayer.addTo(map);
+		applyLayer(selected);
 	};
 
-	function changeLayer(layer: 'osm' | 'ortho') {
+	function applyLayer(layer: MapLayerId) {
 		if (!osmLayer || !orthoLayer) return;
 
 		if (map.hasLayer(osmLayer)) map.removeLayer(osmLayer);
 		if (map.hasLayer(orthoLayer)) map.removeLayer(orthoLayer);
 
-		if (layer === 'osm') {
-			osmLayer.addTo(map);
-		} else {
+		if (layer === 'ortho') {
 			orthoLayer.addTo(map);
+		} else {
+			osmLayer.addTo(map);
 		}
+	}
 
-		selected = layer;
+	function changeLayer(layer: MapLayerId) {
+		applyLayer(layer);
+		selectedMapLayer.set(layer);
 	}
 
 	$effect(() => {
@@ -118,7 +113,11 @@
 					>
 						<img src={layer.image} alt="" class="h-full w-full object-cover" draggable="false" />
 					</span>
-					<span class="text-[11px] leading-none {active ? 'font-semibold text-blue-600' : 'text-gray-700'}">
+					<span
+						class="text-[11px] leading-none {active
+							? 'font-semibold text-blue-600'
+							: 'text-gray-700'}"
+					>
 						{layer.label}
 					</span>
 				</button>
