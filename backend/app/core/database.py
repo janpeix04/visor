@@ -19,12 +19,12 @@ TO_WGS84 = Transformer.from_crs("EPSG:25831", "EPSG:4326", always_xy=True)
 async_engine = create_async_engine(settings.DATABASE_URL, pool_size=10, max_overflow=10)
 
 
-async def get_session() -> AsyncGenerator[AsyncGenerator]:
+async def get_session() -> AsyncGenerator[AsyncSession]:
     async_session = async_sessionmaker(
         bind=async_engine, class_=AsyncSession, expire_on_commit=False
     )
 
-    with async_session() as session:
+    async with async_session() as session:
         yield session
 
 

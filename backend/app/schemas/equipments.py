@@ -1,6 +1,7 @@
+import uuid
+from datetime import datetime
 from enum import Enum
 
-from geoalchemy2 import Geometry, WKBElement
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 
@@ -55,16 +56,17 @@ class EquipmentType(str, Enum):
 
 
 class EquipmentBase(SQLModel):
-    model_config = {"arbitrary_types_allowed": True}
-
     name: str = Field(nullable=False, max_length=255)
     address: str = Field(nullable=False, max_length=255)
-    schedule: str = Field(nullable=True)
-    email: EmailStr = Field(nullable=True, index=True)
-    phone: str = Field(nullable=True, max_length=9)
+    schedule: str | None = Field(default=None, nullable=True)
+    email: EmailStr | None = Field(default=None, nullable=True, index=True)
+    phone: str | None = Field(default=None, nullable=True, max_length=9)
     category: EquipmentCategory = Field(nullable=False)
     type: EquipmentType = Field(nullable=False)
-    geom: WKBElement = Field(
-        sa_type=Geometry(geometry_type="POINT", srid=4326, spatial_index=True),
-        nullable=False,
-    )
+
+
+class EquipmentPublic(EquipmentBase):
+    id: uuid.UUID
+    created_at: datetime
+    latitude: float
+    longitude: float
