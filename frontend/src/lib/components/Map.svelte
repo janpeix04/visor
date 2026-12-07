@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import type { Map as LeafletMap } from 'leaflet';
 	import MapLayerControl from './MapLayerControl.svelte';
+	import EquipmentLayer from './EquipmentLayer.svelte';
 
 	let {
 		center = [41.620039105798945, 2.005308068945188],
@@ -43,5 +44,6 @@
 
 	{#if map}
 		<MapLayerControl {map} />
+		<EquipmentLayer {map} />
 	{/if}
 </div>
