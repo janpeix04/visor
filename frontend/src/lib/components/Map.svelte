@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import type { Map as LeafletMap } from 'leaflet';
 
-	let { center = [51.505, -0.09], zoom = 13 }: { center?: [number, number]; zoom?: number } =
+	let { center = [41.620039105798945, 2.005308068945188], zoom = 13 }: { center?: [number, number]; zoom?: number } =
 		$props();
 
 	let container: HTMLDivElement;
