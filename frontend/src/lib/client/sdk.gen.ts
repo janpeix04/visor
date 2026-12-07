@@ -3,6 +3,9 @@
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
 import type {
+	EquipmentsGetData,
+	EquipmentsGetErrors,
+	EquipmentsGetResponses,
 	HealthCheckHealthcheckGetData,
 	HealthCheckHealthcheckGetResponses
 } from './types.gen';
@@ -24,6 +27,17 @@ export type Options<
 	 */
 	meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * List Equipments
+ */
+export const equipmentsGet = <ThrowOnError extends boolean = false>(
+	options?: Options<EquipmentsGetData, ThrowOnError>
+): RequestResult<EquipmentsGetResponses, EquipmentsGetErrors, ThrowOnError> =>
+	(options?.client ?? client).get<EquipmentsGetResponses, EquipmentsGetErrors, ThrowOnError>({
+		url: '/api/equipments/',
+		...options
+	});
 
 /**
  * Health Check

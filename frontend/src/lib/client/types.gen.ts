@@ -5,6 +5,113 @@ export type ClientOptions = {
 };
 
 /**
+ * EquipmentCategory
+ */
+export type EquipmentCategory =
+	| 'Social'
+	| 'Administración'
+	| 'Cultural'
+	| 'Deportivo'
+	| 'Sanitario'
+	| 'Servicios urbanos'
+	| 'Movilidad'
+	| 'Seguridad'
+	| 'Educativo'
+	| 'Comercio'
+	| 'Espacio público'
+	| 'Otro';
+
+/**
+ * EquipmentPublic
+ */
+export type EquipmentPublic = {
+	/**
+	 * Name
+	 */
+	name: string;
+	/**
+	 * Address
+	 */
+	address: string;
+	/**
+	 * Schedule
+	 */
+	schedule?: string | null;
+	/**
+	 * Email
+	 */
+	email?: string | null;
+	/**
+	 * Phone
+	 */
+	phone?: string | null;
+	category: EquipmentCategory;
+	type: EquipmentType;
+	/**
+	 * Id
+	 */
+	id: string;
+	/**
+	 * Created At
+	 */
+	created_at: string;
+	/**
+	 * Latitude
+	 */
+	latitude: number;
+	/**
+	 * Longitude
+	 */
+	longitude: number;
+};
+
+/**
+ * EquipmentType
+ */
+export type EquipmentType =
+	| 'Centro de mayores'
+	| 'Ayuntamiento / Atención ciudadana'
+	| 'Servicios sociales'
+	| 'Oficina técnica municipal'
+	| 'Archivo municipal'
+	| 'Biblioteca'
+	| 'Campo de fútbol'
+	| 'Campo de golf'
+	| 'Centro de atención primaria'
+	| 'Centro cultural'
+	| 'Cementerio'
+	| 'Punto limpio'
+	| 'Gestión tributaria'
+	| 'Oficina parque natural'
+	| 'Aparcamiento'
+	| 'Pabellón'
+	| 'Gimnasio'
+	| 'Pistas de petanca'
+	| 'Policía local'
+	| 'Escola publica infantil i primaria'
+	| 'Oci'
+	| 'Escuela privada'
+	| 'Escola publica secundaria'
+	| 'Espacio joven'
+	| 'Piscina'
+	| 'Deportes'
+	| 'Supermercado'
+	| 'Farmacia'
+	| 'Mercado'
+	| 'Plaza'
+	| 'Otro';
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+	/**
+	 * Detail
+	 */
+	detail?: Array<ValidationError>;
+};
+
+/**
  * HealthCheck
  */
 export type HealthCheck = {
@@ -21,6 +128,78 @@ export type HealthCheck = {
 	 */
 	version: string;
 };
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+	/**
+	 * Location
+	 */
+	loc: Array<string | number>;
+	/**
+	 * Message
+	 */
+	msg: string;
+	/**
+	 * Error Type
+	 */
+	type: string;
+	/**
+	 * Input
+	 */
+	input?: unknown;
+	/**
+	 * Context
+	 */
+	ctx?: {
+		[key: string]: unknown;
+	};
+};
+
+export type EquipmentsGetData = {
+	body?: never;
+	path?: never;
+	query?: {
+		/**
+		 * Category
+		 */
+		category?: EquipmentCategory | null;
+		/**
+		 * Type
+		 */
+		type?: EquipmentType | null;
+		/**
+		 * Skip
+		 */
+		skip?: number;
+		/**
+		 * Limit
+		 */
+		limit?: number;
+	};
+	url: '/api/equipments/';
+};
+
+export type EquipmentsGetErrors = {
+	/**
+	 * Validation Error
+	 */
+	422: HttpValidationError;
+};
+
+export type EquipmentsGetError = EquipmentsGetErrors[keyof EquipmentsGetErrors];
+
+export type EquipmentsGetResponses = {
+	/**
+	 * Response  Equipments  Get
+	 *
+	 * Successful Response
+	 */
+	200: Array<EquipmentPublic>;
+};
+
+export type EquipmentsGetResponse = EquipmentsGetResponses[keyof EquipmentsGetResponses];
 
 export type HealthCheckHealthcheckGetData = {
 	body?: never;
