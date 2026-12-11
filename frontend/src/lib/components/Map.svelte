@@ -11,7 +11,7 @@
 	let {
 		center = [41.620039105798945, 2.005308068945188],
 		zoom = 13,
-		title = m.matadepera_mobility(),
+		title = m.matadepera(),
 		subtitle = m.mobility_and_accessibility_management()
 	}: {
 		center?: [number, number];
