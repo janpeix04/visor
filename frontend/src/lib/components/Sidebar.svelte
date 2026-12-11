@@ -2,6 +2,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Icon from './Icon.svelte';
 	import BaseMapPicker from './BaseMapPicker.svelte';
+	import SeasonToggle from './SeasonToggle.svelte';
 	import LayerTree from './LayerTree.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 
@@ -23,7 +24,9 @@
 	<div class="flex h-full w-full flex-col">
 		<header class="border-b border-gray-200 px-4 pt-4 pb-3">
 			<div class="flex items-start justify-between gap-2">
-				<h1 class="min-w-0 flex-1 text-[1.65rem] leading-tight font-semibold text-gray-900">{title}</h1>
+				<h1 class="min-w-0 flex-1 text-[1.65rem] leading-tight font-semibold text-gray-900">
+					{title}
+				</h1>
 				<LanguageSwitcher />
 				<button
 					type="button"
@@ -40,6 +43,9 @@
 		<div class="flex-1 overflow-y-auto px-4 pb-4">
 			<h2 class="mt-4 mb-2 text-sm font-semibold text-gray-900">{m.base_map()}</h2>
 			<BaseMapPicker />
+
+			<h2 class="mt-5 mb-2 text-sm font-semibold text-gray-900">{m.season()}</h2>
+			<SeasonToggle />
 
 			<h2 class="mt-5 mb-2 text-sm font-semibold text-gray-900">{m.layers()}</h2>
 			<div class="-mx-2">

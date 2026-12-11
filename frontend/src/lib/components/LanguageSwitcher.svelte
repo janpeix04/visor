@@ -12,7 +12,7 @@
 </script>
 
 <div
-	class="flex items-center shrink-0 gap-0.5 rounded-lg border border-gray-200 bg-gray-50 p-0.5"
+	class="flex shrink-0 items-center gap-0.5 rounded-lg border border-gray-200 bg-gray-50 p-0.5"
 	role="group"
 	aria-label={m.language()}
 >

@@ -5,7 +5,9 @@ from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.models.equipment import Equipment
+from app.models.season import Season
 from app.schemas.equipments import EquipmentCategory, EquipmentType
+from app.schemas.season import SeasonName, SelectableSeason
 
 
 async def get_equipment(
@@ -19,6 +21,7 @@ async def get_equipments(
     *,
     category: EquipmentCategory | None = None,
     type: EquipmentType | None = None,
+    season: SelectableSeason | None = None,
     skip: int = 0,
     limit: int = 100,
 ) -> list[Equipment]:
@@ -27,6 +30,10 @@ async def get_equipments(
         statement = statement.where(Equipment.category == category)
     if type is not None:
         statement = statement.where(Equipment.type == type)
+    if season is not None:
+        statement = statement.join(Season, Equipment.season_id == Season.id).where(
+            Season.name.in_([season.value, SeasonName.ALL_YEAR.value])
+        )
     return list((await session.exec(statement)).all())
 
 

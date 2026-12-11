@@ -4,6 +4,7 @@
 	import { icons } from '#lib/utils/icons.ts';
 	import { layerDefinitions, seasonGroups } from '#lib/utils/layers.ts';
 	import {
+		selectedSeason,
 		layerPreference,
 		layerPreferences,
 		setLayerHiddenCategories,
@@ -14,7 +15,7 @@
 	let collapsed = $state<Record<string, boolean>>({});
 </script>
 
-{#each seasonGroups as group (group.id)}
+{#each seasonGroups.filter((g) => g.id === 'all-year' || g.id === $selectedSeason) as group (group.id)}
 	{@const groupLayers = layerDefinitions.filter((l) => l.season === group.id)}
 	{#if groupLayers.length > 0}
 		<h3

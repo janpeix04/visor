@@ -38,6 +38,12 @@ export type MapLayerId = (typeof mapLayers)[number]['id'];
 
 export const selectedMapLayer = persistentWritable<MapLayerId>('selectedMapLayer', 'osm');
 
+export const selectableSeasons = ['winter', 'summer'] as const;
+
+export type SelectableSeason = (typeof selectableSeasons)[number];
+
+export const selectedSeason = persistentWritable<SelectableSeason>('selectedSeason', 'winter');
+
 export type LayerPreference = { visible: boolean; hiddenCategories: string[] };
 
 const defaultLayerPreference: LayerPreference = { visible: true, hiddenCategories: [] };

@@ -157,6 +157,13 @@ export type ValidationError = {
 	};
 };
 
+/**
+ * SelectableSeason
+ *
+ * Seasons a user can pick; "all year" content is always included.
+ */
+export type SelectableSeason = 'winter' | 'summer';
+
 export type EquipmentsGetData = {
 	body?: never;
 	path?: never;
@@ -169,6 +176,10 @@ export type EquipmentsGetData = {
 		 * Type
 		 */
 		type?: EquipmentType | null;
+		/**
+		 * Season
+		 */
+		season?: SelectableSeason | null;
 		/**
 		 * Skip
 		 */
