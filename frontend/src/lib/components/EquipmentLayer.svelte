@@ -3,7 +3,11 @@
 	import type { LayerGroup, Map as LeafletMap } from 'leaflet';
 	import { equipmentsGet, type EquipmentPublic } from '#lib/client/index.ts';
 	import { categoryStyles } from '#lib/utils/equipments.ts';
-	import { layerPreference, layerPreferences } from '#lib/stores/userPreferences.ts';
+	import {
+		layerPreference,
+		layerPreferences,
+		selectedSeason
+	} from '#lib/stores/userPreferences.ts';
 	import EquipmentPopup from './EquipmentPopup.svelte';
 	import { icons } from '#lib/utils/icons.ts';
 
@@ -19,6 +23,7 @@
 	}
 
 	$effect(() => {
+		const season = $selectedSeason;
 		let cancelled = false;
 		const popups: ReturnType<typeof mount>[] = [];
 		const created: LayerGroup[] = [];
@@ -26,7 +31,7 @@
 		async function load() {
 			const [L, { data }] = await Promise.all([
 				import('leaflet'),
-				equipmentsGet({ query: { limit: 1000 } })
+				equipmentsGet({ query: { season, limit: 1000 } })
 			]);
 			if (cancelled || !data) return;
 

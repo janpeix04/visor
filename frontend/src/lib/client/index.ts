@@ -16,5 +16,6 @@ export type {
 	HealthCheckHealthcheckGetResponse,
 	HealthCheckHealthcheckGetResponses,
 	HttpValidationError,
+	SelectableSeason,
 	ValidationError
 } from './types.gen';
