@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { EquipmentPublic } from '#lib/client/index.ts';
-	import { categoryStyles } from '#lib/utils/equipments.ts';
+	import { categoryLabels, categoryStyles, typeLabels } from '#lib/utils/equipments.ts';
 	import Icon from './Icon.svelte';
 
 	let { equipment }: { equipment: EquipmentPublic } = $props();
@@ -14,10 +14,10 @@
 			class="inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
 			style:background-color={style.color}
 		>
-			{equipment.category}
+			{categoryLabels[equipment.category]()}
 		</span>
 		<h3 class="mt-1 text-base leading-tight font-semibold text-gray-900">{equipment.name}</h3>
-		<p class="text-xs text-gray-500">{equipment.type}</p>
+		<p class="text-xs text-gray-500">{typeLabels[equipment.type]()}</p>
 	</div>
 
 	<ul class="space-y-1">
