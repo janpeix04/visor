@@ -41,10 +41,10 @@
 			<h2 class="mt-4 mb-2 text-sm font-semibold text-gray-900">{m.base_map()}</h2>
 			<BaseMapPicker />
 
-			<!-- <h2 class="mt-5 mb-2 text-sm font-semibold text-gray-900">{m.layers()}</h2>
+			<h2 class="mt-5 mb-2 text-sm font-semibold text-gray-900">{m.layers()}</h2>
 			<div class="-mx-2">
 				<LayerTree />
-			</div> -->
+			</div>
 		</div>
 	</div>
 </aside>

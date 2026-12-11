@@ -1,3 +1,31 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/*
+ * Map navigation: Leaflet's zoom control and leaflet-rotate's compass share the top-right
+ * corner; style that corner as a single card with divided 40px buttons.
+ */
+.leaflet-container .leaflet-top.leaflet-right {
+	@apply top-4 right-4 overflow-hidden rounded-xl bg-white shadow-lg;
+}
+
+.leaflet-container .leaflet-top.leaflet-right .leaflet-bar {
+	@apply m-0 rounded-none border-0 shadow-none;
+}
+
+.leaflet-container .leaflet-top.leaflet-right .leaflet-bar a {
+	@apply flex h-10 w-10 items-center justify-center rounded-none border-0 border-b border-gray-200 bg-white font-sans text-[1.375rem] leading-none font-normal text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none focus-visible:ring-inset;
+}
+
+.leaflet-container .leaflet-top.leaflet-right .leaflet-control:last-child a:last-child {
+	@apply border-b-0;
+}
+
+.leaflet-container .leaflet-top.leaflet-right .leaflet-bar a.leaflet-disabled {
+	@apply cursor-default bg-white text-gray-300;
+}
+
+.leaflet-control-rotate-arrow {
+	background-size: 2.25rem;
+}
