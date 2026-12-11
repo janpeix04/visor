@@ -3,6 +3,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 envfile = Path(".env")
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -28,6 +29,14 @@ class Settings(BaseSettings):
         return (
             f"{self.POSTGRES_DRIVER}://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        )
+
+    DATA_DIR: Path = BASE_DIR / "data"
+
+    @property
+    def EQUIPMENTS_SHP(self) -> Path:
+        return (
+            self.DATA_DIR / "Equipamientos_Matadepera" / "equipamientos_Matadepera.shp"
         )
 
 

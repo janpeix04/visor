@@ -76,4 +76,5 @@ class APIRouter(FastAPIRouter):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         kwargs.setdefault("route_class", OpenAPIRoute)
+        kwargs.setdefault("generate_unique_id_function", build_operation_id)
         super().__init__(*args, **kwargs)

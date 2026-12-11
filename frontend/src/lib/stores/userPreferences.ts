@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { m } from '#lib/paraglide/messages.js';
 import { writable, type Writable } from 'svelte/store';
 
 function persistentWritable<T>(key: string, initial: T): Writable<T> {
@@ -23,12 +24,12 @@ function persistentWritable<T>(key: string, initial: T): Writable<T> {
 export const mapLayers = [
 	{
 		id: 'osm',
-		label: 'Map',
+		label: () => m.map(),
 		image: '/layers/osm.png'
 	},
 	{
 		id: 'ortho',
-		label: 'Orthophoto',
+		label: () => m.orthophoto(),
 		image: '/layers/ortho.png'
 	}
 ] as const;
@@ -36,3 +37,37 @@ export const mapLayers = [
 export type MapLayerId = (typeof mapLayers)[number]['id'];
 
 export const selectedMapLayer = persistentWritable<MapLayerId>('selectedMapLayer', 'osm');
+
+export type LayerPreference = { visible: boolean; hiddenCategories: string[] };
+
+const defaultLayerPreference: LayerPreference = { visible: true, hiddenCategories: [] };
+
+export const layerPreferences = writable<Record<string, LayerPreference>>({});
+
+export function layerPreference(
+	preferences: Record<string, LayerPreference>,
+	layerId: string
+): LayerPreference {
+	return preferences[layerId] ?? defaultLayerPreference;
+}
+
+function updateLayer(layerId: string, change: (current: LayerPreference) => LayerPreference) {
+	layerPreferences.update((all) => ({ ...all, [layerId]: change(layerPreference(all, layerId)) }));
+}
+
+export function setLayerVisible(layerId: string, visible: boolean) {
+	updateLayer(layerId, (c) => ({ ...c, visible }));
+}
+
+export function toggleLayerCategory(layerId: string, categoryId: string) {
+	updateLayer(layerId, (c) => ({
+		...c,
+		hiddenCategories: c.hiddenCategories.includes(categoryId)
+			? c.hiddenCategories.filter((id) => id !== categoryId)
+			: [...c.hiddenCategories, categoryId]
+	}));
+}
+
+export function setLayerHiddenCategories(layerId: string, hiddenCategories: string[]) {
+	updateLayer(layerId, (c) => ({ ...c, hiddenCategories }));
+}
