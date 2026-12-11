@@ -48,7 +48,10 @@ export type LayerPreference = { visible: boolean; hiddenCategories: string[] };
 
 const defaultLayerPreference: LayerPreference = { visible: true, hiddenCategories: [] };
 
-export const layerPreferences = writable<Record<string, LayerPreference>>({});
+export const layerPreferences = persistentWritable<Record<string, LayerPreference>>(
+	'layerPreferences',
+	{}
+);
 
 export function layerPreference(
 	preferences: Record<string, LayerPreference>,
