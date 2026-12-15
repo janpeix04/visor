@@ -219,6 +219,18 @@ export type StretchPublic = {
 	 * Temperature
 	 */
 	temperature?: number | null;
+	/**
+	 * Mean Slope
+	 */
+	mean_slope?: number | null;
+	/**
+	 * Max Slope
+	 */
+	max_slope?: number | null;
+	/**
+	 * Elevation Difference
+	 */
+	elevation_difference?: number | null;
 };
 
 /**

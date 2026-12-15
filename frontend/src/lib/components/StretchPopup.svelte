@@ -10,6 +10,7 @@
 		trafficColors,
 		trafficLabels
 	} from '#lib/utils/stretches.ts';
+	import { formatElevation, formatSlope } from '#lib/utils/slopes.ts';
 	import { formatTemperature } from '#lib/utils/temperatures.ts';
 	import Icon from './Icon.svelte';
 
@@ -49,6 +50,17 @@
 			<li class="flex gap-2">
 				<Icon name="thermometer" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
 				<span>{m.surface_temperature()}: {formatTemperature(stretch.temperature)}</span>
+			</li>
+		{/if}
+		{#if stretch.mean_slope != null}
+			<li class="flex gap-2">
+				<Icon name="slope" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+				<span>
+					{m.mean_slope()}: {formatSlope(stretch.mean_slope)}
+					{#if stretch.elevation_difference != null}
+						({m.elevation_difference()}: {formatElevation(stretch.elevation_difference)})
+					{/if}
+				</span>
 			</li>
 		{/if}
 		{#if stretch.owner}

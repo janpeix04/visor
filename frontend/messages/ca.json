@@ -85,5 +85,8 @@
 	"owner_state": "Administració General de l'Estat",
 	"street_stretch": "Tram de carrer",
 	"lanes_count": "Carrils: {count}",
-	"surface_temperature": "Temperatura superficial"
+	"surface_temperature": "Temperatura superficial",
+	"slope": "Pendent",
+	"mean_slope": "Pendent mitjà",
+	"elevation_difference": "Desnivell"
 }
