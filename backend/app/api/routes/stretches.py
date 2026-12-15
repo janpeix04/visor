@@ -4,6 +4,7 @@ from fastapi import Query
 
 from app.core.routing import APIRouter
 from app.crud.stretch import get_stretches
+from app.crud.temperature import get_season_temperatures
 from app.deps.auth import SessionDep
 from app.schemas.season import SelectableSeason
 from app.schemas.stretches import StretchPublic
@@ -18,4 +19,11 @@ async def list_stretches(
     skip: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=5000)] = 100,
 ):
-    return await get_stretches(session, season=season, skip=skip, limit=limit)
+    stretches = await get_stretches(session, season=season, skip=skip, limit=limit)
+    temperatures = await get_season_temperatures(session, season) if season else {}
+    return [
+        StretchPublic.model_validate(
+            stretch, update={"temperature": temperatures.get(stretch.id)}
+        )
+        for stretch in stretches
+    ]

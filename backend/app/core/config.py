@@ -43,5 +43,9 @@ class Settings(BaseSettings):
     def STRETCHES_SHP(self) -> Path:
         return self.DATA_DIR / "Tramos_Calles_APie" / "tramo_calles_apie.shp"
 
+    @property
+    def TEMPERATURES_SHP(self) -> Path:
+        return self.DATA_DIR / "Temperatura_Tramos" / "temp_tramos_matadepera.shp"
+
 
 settings = Settings()

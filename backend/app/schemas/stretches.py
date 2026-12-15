@@ -90,5 +90,5 @@ class StretchBase(SQLModel):
 class StretchPublic(StretchBase):
     id: uuid.UUID
     created_at: datetime
-    # MultiLineString as GeoJSON: lines of [longitude, latitude]
     coordinates: list[list[tuple[float, float]]]
+    temperature: float | None = None
