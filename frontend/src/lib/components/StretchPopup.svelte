@@ -10,6 +10,7 @@
 		trafficColors,
 		trafficLabels
 	} from '#lib/utils/stretches.ts';
+	import { formatTemperature } from '#lib/utils/temperatures.ts';
 	import Icon from './Icon.svelte';
 
 	let { stretch }: { stretch: StretchPublic } = $props();
@@ -42,6 +43,12 @@
 			<li class="flex gap-2">
 				<Icon name="lanes" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
 				<span>{m.lanes_count({ count: stretch.lanes })}</span>
+			</li>
+		{/if}
+		{#if stretch.temperature != null}
+			<li class="flex gap-2">
+				<Icon name="thermometer" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+				<span>{m.surface_temperature()}: {formatTemperature(stretch.temperature)}</span>
 			</li>
 		{/if}
 		{#if stretch.owner}

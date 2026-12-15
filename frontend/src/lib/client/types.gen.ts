@@ -215,6 +215,10 @@ export type StretchPublic = {
 	 * Coordinates
 	 */
 	coordinates: Array<Array<[number, number]>>;
+	/**
+	 * Temperature
+	 */
+	temperature?: number | null;
 };
 
 /**

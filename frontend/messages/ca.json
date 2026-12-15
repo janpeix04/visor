@@ -84,5 +84,6 @@
 	"owner_autonomous_community": "Generalitat",
 	"owner_state": "Administració General de l'Estat",
 	"street_stretch": "Tram de carrer",
-	"lanes_count": "Carrils: {count}"
+	"lanes_count": "Carrils: {count}",
+	"surface_temperature": "Temperatura superficial"
 }

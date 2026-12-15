@@ -1,7 +1,9 @@
 import { categoryLabels, categoryStyles } from '#lib/utils/equipments.ts';
+import { temperatureBinLabel, temperatureBins } from '#lib/utils/temperatures.ts';
 import { trafficColors, trafficLabels, type TrafficCategory } from '#lib/utils/stretches.ts';
 import type { IconName } from '#lib/utils/icons.ts';
 import type { EquipmentCategory } from '#lib/client/index.ts';
+import type { SelectableSeason } from '#lib/stores/userPreferences.ts';
 import { m } from '#lib/paraglide/messages.js';
 
 /** A category without an icon is drawn as a line swatch. */
@@ -46,5 +48,20 @@ export const layerDefinitions: LayerDefinition[] = [
 			label: trafficLabels[id as TrafficCategory],
 			color
 		}))
-	}
+	},
+	...(['winter', 'summer'] as const).map(temperatureLayer)
 ];
+
+function temperatureLayer(season: SelectableSeason): LayerDefinition {
+	return {
+		id: `temperature-${season}`,
+		season,
+		label: () => m.surface_temperature(),
+		icon: 'thermometer',
+		categories: temperatureBins[season].map((bin) => ({
+			id: bin.id,
+			label: () => temperatureBinLabel(season, bin),
+			color: bin.color
+		}))
+	};
+}
