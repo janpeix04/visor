@@ -5,6 +5,17 @@ export type ClientOptions = {
 };
 
 /**
+ * AllowedTraffic
+ */
+export type AllowedTraffic =
+	'Peatón+bici+vehículo' | 'Peatón+bici' | 'Solo peatón' | 'Solo vehículo';
+
+/**
+ * CarriagewayType
+ */
+export type CarriagewayType = 'Única' | 'Duplicada o superior';
+
+/**
  * EquipmentCategory
  */
 export type EquipmentCategory =
@@ -130,6 +141,103 @@ export type HealthCheck = {
 };
 
 /**
+ * PhysicalState
+ */
+export type PhysicalState = 'En servicio';
+
+/**
+ * RoadOrder
+ */
+export type RoadOrder = 'Principal' | 'Segundo orden' | 'Tercer orden' | 'No catalogada';
+
+/**
+ * SelectableSeason
+ *
+ * Seasons a user can pick; "all year" content is always included.
+ */
+export type SelectableSeason = 'winter' | 'summer';
+
+/**
+ * StretchAccess
+ */
+export type StretchAccess = 'Libre';
+
+/**
+ * StretchOwner
+ */
+export type StretchOwner =
+	| 'Ayuntamiento'
+	| 'Diputación Provincial'
+	| 'Comunidad Autónoma'
+	| 'Administración General del Estado';
+
+/**
+ * StretchPosition
+ */
+export type StretchPosition = 'En superficie' | 'Elevado' | 'En vado';
+
+/**
+ * StretchPublic
+ */
+export type StretchPublic = {
+	/**
+	 * Source Id
+	 */
+	source_id: number;
+	/**
+	 * Street Id
+	 */
+	street_id: number;
+	type: StretchType;
+	carriageway: CarriagewayType;
+	access: StretchAccess;
+	surface: SurfaceType;
+	/**
+	 * Lanes
+	 */
+	lanes?: number | null;
+	direction: TrafficDirection;
+	position: StretchPosition;
+	physical_state: PhysicalState;
+	allowed_traffic?: AllowedTraffic | null;
+	owner?: StretchOwner | null;
+	road_order?: RoadOrder | null;
+	source?: StretchSource | null;
+	/**
+	 * Id
+	 */
+	id: string;
+	/**
+	 * Created At
+	 */
+	created_at: string;
+	/**
+	 * Coordinates
+	 */
+	coordinates: Array<Array<[number, number]>>;
+};
+
+/**
+ * StretchSource
+ */
+export type StretchSource = 'Instituto Geográfico Nacional' | 'Dirección General del Catastro';
+
+/**
+ * StretchType
+ */
+export type StretchType = 'Troncal' | 'Nudo' | 'Rotonda';
+
+/**
+ * SurfaceType
+ */
+export type SurfaceType = 'Pavimentado' | 'Tratamiento superficial' | 'Sin tratamiento superficial';
+
+/**
+ * TrafficDirection
+ */
+export type TrafficDirection = 'Doble' | 'Único';
+
+/**
  * ValidationError
  */
 export type ValidationError = {
@@ -156,13 +264,6 @@ export type ValidationError = {
 		[key: string]: unknown;
 	};
 };
-
-/**
- * SelectableSeason
- *
- * Seasons a user can pick; "all year" content is always included.
- */
-export type SelectableSeason = 'winter' | 'summer';
 
 export type EquipmentsGetData = {
 	body?: never;
@@ -211,6 +312,46 @@ export type EquipmentsGetResponses = {
 };
 
 export type EquipmentsGetResponse = EquipmentsGetResponses[keyof EquipmentsGetResponses];
+
+export type StretchesGetData = {
+	body?: never;
+	path?: never;
+	query?: {
+		/**
+		 * Season
+		 */
+		season?: SelectableSeason | null;
+		/**
+		 * Skip
+		 */
+		skip?: number;
+		/**
+		 * Limit
+		 */
+		limit?: number;
+	};
+	url: '/api/stretches/';
+};
+
+export type StretchesGetErrors = {
+	/**
+	 * Validation Error
+	 */
+	422: HttpValidationError;
+};
+
+export type StretchesGetError = StretchesGetErrors[keyof StretchesGetErrors];
+
+export type StretchesGetResponses = {
+	/**
+	 * Response  Stretches  Get
+	 *
+	 * Successful Response
+	 */
+	200: Array<StretchPublic>;
+};
+
+export type StretchesGetResponse = StretchesGetResponses[keyof StretchesGetResponses];
 
 export type HealthCheckHealthcheckGetData = {
 	body?: never;
