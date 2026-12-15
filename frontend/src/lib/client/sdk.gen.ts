@@ -7,7 +7,10 @@ import type {
 	EquipmentsGetErrors,
 	EquipmentsGetResponses,
 	HealthCheckHealthcheckGetData,
-	HealthCheckHealthcheckGetResponses
+	HealthCheckHealthcheckGetResponses,
+	StretchesGetData,
+	StretchesGetErrors,
+	StretchesGetResponses
 } from './types.gen';
 
 export type Options<
@@ -36,6 +39,17 @@ export const equipmentsGet = <ThrowOnError extends boolean = false>(
 ): RequestResult<EquipmentsGetResponses, EquipmentsGetErrors, ThrowOnError> =>
 	(options?.client ?? client).get<EquipmentsGetResponses, EquipmentsGetErrors, ThrowOnError>({
 		url: '/api/equipments/',
+		...options
+	});
+
+/**
+ * List Stretches
+ */
+export const stretchesGet = <ThrowOnError extends boolean = false>(
+	options?: Options<StretchesGetData, ThrowOnError>
+): RequestResult<StretchesGetResponses, StretchesGetErrors, ThrowOnError> =>
+	(options?.client ?? client).get<StretchesGetResponses, StretchesGetErrors, ThrowOnError>({
+		url: '/api/stretches/',
 		...options
 	});
 

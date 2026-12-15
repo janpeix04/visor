@@ -1,4 +1,6 @@
 from collections.abc import AsyncGenerator
+from enum import Enum
+from itertools import pairwise
 from pathlib import Path
 
 import shapefile
@@ -10,10 +12,25 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
 from app.crud.equipment import create_equipments, get_equipments
+from app.crud.stretch import create_stretches, get_stretches
 from app.models.equipment import Equipment
+from app.models.stretch import Stretch
 from app.schemas.equipments import EquipmentCategory, EquipmentType
+from app.schemas.stretches import (
+    AllowedTraffic,
+    CarriagewayType,
+    PhysicalState,
+    RoadOrder,
+    StretchAccess,
+    StretchOwner,
+    StretchPosition,
+    StretchSource,
+    StretchType,
+    SurfaceType,
+    TrafficDirection,
+)
 
-# The shapefile is ETRS89 / UTM 31N (see its .prj); the table stores WGS84.
+# The shapefiles are ETRS89 / UTM 31N (see its .prj); the table stores WGS84.
 TO_WGS84 = Transformer.from_crs("EPSG:25831", "EPSG:4326", always_xy=True)
 
 async_engine = create_async_engine(settings.DATABASE_URL, pool_size=10, max_overflow=10)
@@ -71,8 +88,61 @@ def _read_equipments(shp_path: Path) -> list[Equipment]:
     return equipments
 
 
+# Values the stretch shapefile uses for "no data"
+_NO_DATA = {"Desconocido", "No aplicable"}
+
+
+def _optional[E: Enum](enum: type[E], value: str) -> E | None:
+    value = value.strip()
+    return None if value in _NO_DATA else enum(value)
+
+
+def _read_stretches(shp_path: Path) -> list[Stretch]:
+    """Map the street stretch shapefile to Stretch rows (stretch attributes only)."""
+    stretches: list[Stretch] = []
+
+    with shapefile.Reader(str(shp_path), encoding="utf-8") as reader:
+        for sr in reader.shapeRecords():
+            rec = sr.record.as_dict()
+            points = sr.shape.points
+            if not points:
+                continue
+
+            bounds = [*sr.shape.parts, len(points)]
+            lines = []
+            for start, end in pairwise(bounds):
+                coords = ", ".join(
+                    "{} {}".format(*TO_WGS84.transform(x, y))
+                    for x, y in points[start:end]
+                )
+                lines.append(f"({coords})")
+
+            lanes = rec["ncarriles"].strip()
+            stretches.append(
+                Stretch(
+                    source_id=int(rec["id_tramo"]),
+                    street_id=int(rec["id_vial"]),
+                    type=StretchType(rec["tipo_tramd"].strip()),
+                    carriageway=CarriagewayType(rec["calzadad"].strip()),
+                    access=StretchAccess(rec["accesod"].strip()),
+                    surface=SurfaceType(rec["firmed"].strip()),
+                    lanes=int(lanes) if lanes.isdigit() else None,
+                    direction=TrafficDirection(rec["sentidod"].strip()),
+                    position=StretchPosition(rec["situaciond"].strip()),
+                    physical_state=PhysicalState(rec["estadofisd"].strip()),
+                    allowed_traffic=_optional(AllowedTraffic, rec["tipovehicd"]),
+                    owner=_optional(StretchOwner, rec["titulard"]),
+                    road_order=_optional(RoadOrder, rec["ordend"]),
+                    source=_optional(StretchSource, rec["fuente_td"]),
+                    geom=WKTElement(f"MULTILINESTRING({', '.join(lines)})", srid=4326),
+                )
+            )
+    return stretches
+
+
 async def init_bd(session: AsyncSession):
-    """Seed the equipment table from the shapefile when it is empty."""
-    if await get_equipments(session, limit=1):
-        return
-    await create_equipments(session, _read_equipments(settings.EQUIPMENTS_SHP))
+    """Seed each table from its shapefile when it is empty."""
+    if not await get_equipments(session, limit=1):
+        await create_equipments(session, _read_equipments(settings.EQUIPMENTS_SHP))
+    if not await get_stretches(session, limit=1):
+        await create_stretches(session, _read_stretches(settings.STRETCHES_SHP))

@@ -93,24 +93,36 @@
 												disabled={!pref.visible}
 												onchange={() => toggleLayerCategory(layer.id, category.id)}
 											/>
-											<span
-												class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
-												style="background-color: {category.color}"
-											>
-												<svg
-													xmlns="http://www.w3.org/2000/svg"
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="white"
-													stroke-width="2"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-													class="h-3.5 w-3.5"
+											{#if !category.icon}
+												<span
+													class="flex h-6 w-6 shrink-0 items-center justify-center"
 													aria-hidden="true"
 												>
-													{@html icons[category.icon]}
-												</svg>
-											</span>
+													<span
+														class="h-1 w-5 rounded-full"
+														style="background-color: {category.color}"
+													></span>
+												</span>
+											{:else}
+												<span
+													class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+													style="background-color: {category.color}"
+												>
+													<svg
+														xmlns="http://www.w3.org/2000/svg"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="white"
+														stroke-width="2"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														class="h-3.5 w-3.5"
+														aria-hidden="true"
+													>
+														{@html icons[category.icon]}
+													</svg>
+												</span>
+											{/if}
 											<span class="text-sm text-gray-800">{category.label()}</span>
 										</label>
 									</li>

@@ -7,6 +7,7 @@
 	import Sidebar from './Sidebar.svelte';
 	import BaseMapLayer from './BaseMapLayer.svelte';
 	import EquipmentLayer from './EquipmentLayer.svelte';
+	import StretchLayer from './StretchLayer.svelte';
 
 	let {
 		center = [41.620039105798945, 2.005308068945188],
@@ -97,6 +98,7 @@
 
 		{#if map}
 			<BaseMapLayer {map} />
+			<StretchLayer {map} />
 			<EquipmentLayer {map} />
 		{/if}
 	</div>

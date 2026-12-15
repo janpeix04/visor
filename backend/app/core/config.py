@@ -39,5 +39,9 @@ class Settings(BaseSettings):
             self.DATA_DIR / "Equipamientos_Matadepera" / "equipamientos_Matadepera.shp"
         )
 
+    @property
+    def STRETCHES_SHP(self) -> Path:
+        return self.DATA_DIR / "Tramos_Calles_APie" / "tramo_calles_apie.shp"
+
 
 settings = Settings()
