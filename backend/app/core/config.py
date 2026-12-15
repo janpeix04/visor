@@ -47,5 +47,9 @@ class Settings(BaseSettings):
     def TEMPERATURES_SHP(self) -> Path:
         return self.DATA_DIR / "Temperatura_Tramos" / "temp_tramos_matadepera.shp"
 
+    @property
+    def SLOPES_SHP(self) -> Path:
+        return self.DATA_DIR / "Pendientes_Tramos" / "pendientes_calles_matade.shp"
+
 
 settings = Settings()

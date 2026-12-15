@@ -92,3 +92,6 @@ class StretchPublic(StretchBase):
     created_at: datetime
     coordinates: list[list[tuple[float, float]]]
     temperature: float | None = None
+    mean_slope: float | None = None
+    max_slope: float | None = None
+    elevation_difference: float | None = None
