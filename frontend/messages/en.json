@@ -84,5 +84,6 @@
 	"owner_autonomous_community": "Regional government",
 	"owner_state": "State administration",
 	"street_stretch": "Street stretch",
-	"lanes_count": "Lanes: {count}"
+	"lanes_count": "Lanes: {count}",
+	"surface_temperature": "Surface temperature"
 }

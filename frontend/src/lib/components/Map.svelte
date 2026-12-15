@@ -8,6 +8,7 @@
 	import BaseMapLayer from './BaseMapLayer.svelte';
 	import EquipmentLayer from './EquipmentLayer.svelte';
 	import StretchLayer from './StretchLayer.svelte';
+	import TemperatureLayer from './TemperatureLayer.svelte';
 
 	let {
 		center = [41.620039105798945, 2.005308068945188],
@@ -98,6 +99,8 @@
 
 		{#if map}
 			<BaseMapLayer {map} />
+			<TemperatureLayer {map} season="winter" />
+			<TemperatureLayer {map} season="summer" />
 			<StretchLayer {map} />
 			<EquipmentLayer {map} />
 		{/if}

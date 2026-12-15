@@ -84,5 +84,6 @@
 	"owner_autonomous_community": "Comunidad Autónoma",
 	"owner_state": "Administración General del Estado",
 	"street_stretch": "Tramo de calle",
-	"lanes_count": "Carriles: {count}"
+	"lanes_count": "Carriles: {count}",
+	"surface_temperature": "Temperatura superficial"
 }

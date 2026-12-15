@@ -8,13 +8,17 @@ from geoalchemy2 import WKTElement
 from pyproj import Transformer
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.ext.asyncio.session import async_sessionmaker
+from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
 from app.crud.equipment import create_equipments, get_equipments
 from app.crud.stretch import create_stretches, get_stretches
+from app.crud.temperature import create_temperatures, get_temperatures
 from app.models.equipment import Equipment
+from app.models.season import Season
 from app.models.stretch import Stretch
+from app.models.temperature import Temperature
 from app.schemas.equipments import EquipmentCategory, EquipmentType
 from app.schemas.stretches import (
     AllowedTraffic,
@@ -140,9 +144,47 @@ def _read_stretches(shp_path: Path) -> list[Stretch]:
     return stretches
 
 
+async def _read_temperatures(
+    session: AsyncSession, shp_path: Path
+) -> list[Temperature]:
+    """One winter and one summer Temperature per stretch of the shapefile.
+
+    Features are linked to the stretch table through id_tramo (``tramos_m_1``).
+    """
+    seasons = {s.name: s.id for s in (await session.exec(select(Season))).all()}
+    stretch_ids = {
+        source_id: id_
+        for source_id, id_ in (
+            await session.exec(select(Stretch.source_id, Stretch.id))
+        ).all()
+    }
+
+    temperatures: list[Temperature] = []
+    with shapefile.Reader(str(shp_path), encoding="utf-8") as reader:
+        for rec in reader.iterRecords():
+            stretch_id = stretch_ids.get(int(rec["tramos_m_1"]))
+            if stretch_id is None:
+                continue
+            for season, field in (("winter", "temp_inv_p"), ("summer", "temp_ver_p")):
+                if rec[field] is None:
+                    continue
+                temperatures.append(
+                    Temperature(
+                        stretch_id=stretch_id,
+                        season_id=seasons[season],
+                        value=float(rec[field]),
+                    )
+                )
+    return temperatures
+
+
 async def init_bd(session: AsyncSession):
     """Seed each table from its shapefile when it is empty."""
     if not await get_equipments(session, limit=1):
         await create_equipments(session, _read_equipments(settings.EQUIPMENTS_SHP))
     if not await get_stretches(session, limit=1):
         await create_stretches(session, _read_stretches(settings.STRETCHES_SHP))
+    if not await get_temperatures(session, limit=1):
+        await create_temperatures(
+            session, await _read_temperatures(session, settings.TEMPERATURES_SHP)
+        )
