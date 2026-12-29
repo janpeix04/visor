@@ -51,5 +51,9 @@ class Settings(BaseSettings):
     def SLOPES_SHP(self) -> Path:
         return self.DATA_DIR / "Pendientes_Tramos" / "pendientes_calles_matade.shp"
 
+    @property
+    def SHADOWS_SHP(self) -> Path:
+        return self.DATA_DIR / "Sombras_Tramos" / "sombras_tramos.shp"
+
 
 settings = Settings()

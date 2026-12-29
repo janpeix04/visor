@@ -13,11 +13,13 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
 from app.crud.equipment import create_equipments, get_equipments
+from app.crud.shadow import create_shadows, get_shadows
 from app.crud.slope import create_slopes, get_slopes
 from app.crud.stretch import create_stretches, get_stretches
 from app.crud.temperature import create_temperatures, get_temperatures
 from app.models.equipment import Equipment
 from app.models.season import Season
+from app.models.shadow import Shadow
 from app.models.slope import Slope
 from app.models.stretch import Stretch
 from app.models.temperature import Temperature
@@ -212,6 +214,39 @@ async def _read_slopes(session: AsyncSession, shp_path: Path) -> list[Slope]:
     return slopes
 
 
+async def _read_shadows(session: AsyncSession, shp_path: Path) -> list[Shadow]:
+    """One winter and one summer Shadow per stretch of the shapefile.
+
+    Features are linked to the stretch table through id_tramo.
+    pct_somb_1 is the winter shadow and pct_sombra the summer one.
+    """
+    seasons = {s.name: s.id for s in (await session.exec(select(Season))).all()}
+    stretch_ids = {
+        source_id: id_
+        for source_id, id_ in (
+            await session.exec(select(Stretch.source_id, Stretch.id))
+        ).all()
+    }
+
+    shadows: list[Shadow] = []
+    with shapefile.Reader(str(shp_path), encoding="utf-8") as reader:
+        for rec in reader.iterRecords():
+            stretch_id = stretch_ids.get(int(rec["id_tramo"]))
+            if stretch_id is None:
+                continue
+            for season, field in (("winter", "pct_somb_1"), ("summer", "pct_sombra")):
+                if rec[field] is None:
+                    continue
+                shadows.append(
+                    Shadow(
+                        stretch_id=stretch_id,
+                        season_id=seasons[season],
+                        percentage=float(rec[field]),
+                    )
+                )
+    return shadows
+
+
 async def init_bd(session: AsyncSession):
     """Seed each table from its shapefile when it is empty."""
     if not await get_equipments(session, limit=1):
@@ -224,3 +259,7 @@ async def init_bd(session: AsyncSession):
         )
     if not await get_slopes(session, limit=1):
         await create_slopes(session, await _read_slopes(session, settings.SLOPES_SHP))
+    if not await get_shadows(session, limit=1):
+        await create_shadows(
+            session, await _read_shadows(session, settings.SHADOWS_SHP)
+        )
