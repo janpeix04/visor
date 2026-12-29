@@ -1,6 +1,7 @@
 import { categoryLabels, categoryStyles } from '#lib/utils/equipments.ts';
 import { temperatureBinLabel, temperatureBins } from '#lib/utils/temperatures.ts';
 import { slopeBinLabel, slopeBins } from '#lib/utils/slopes.ts';
+import { shadowBinLabel, shadowBins } from '#lib/utils/shadows.ts';
 import { trafficColors, trafficLabels, type TrafficCategory } from '#lib/utils/stretches.ts';
 import type { IconName } from '#lib/utils/icons.ts';
 import type { EquipmentCategory } from '#lib/client/index.ts';
@@ -61,7 +62,10 @@ export const layerDefinitions: LayerDefinition[] = [
 			color: bin.color
 		}))
 	},
-	...(['winter', 'summer'] as const).map(temperatureLayer)
+	...(['winter', 'summer'] as const).flatMap((season) => [
+		temperatureLayer(season),
+		shadowLayer(season)
+	])
 ];
 
 function temperatureLayer(season: SelectableSeason): LayerDefinition {
@@ -73,6 +77,20 @@ function temperatureLayer(season: SelectableSeason): LayerDefinition {
 		categories: temperatureBins[season].map((bin) => ({
 			id: bin.id,
 			label: () => temperatureBinLabel(season, bin),
+			color: bin.color
+		}))
+	};
+}
+
+function shadowLayer(season: SelectableSeason): LayerDefinition {
+	return {
+		id: `shadow-${season}`,
+		season,
+		label: () => m.shadow(),
+		icon: 'shadow',
+		categories: shadowBins[season].map((bin) => ({
+			id: bin.id,
+			label: () => shadowBinLabel(season, bin),
 			color: bin.color
 		}))
 	};

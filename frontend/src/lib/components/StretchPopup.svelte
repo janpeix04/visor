@@ -12,6 +12,7 @@
 	} from '#lib/utils/stretches.ts';
 	import { formatElevation, formatSlope } from '#lib/utils/slopes.ts';
 	import { formatTemperature } from '#lib/utils/temperatures.ts';
+	import { formatShadow } from '#lib/utils/shadows.ts';
 	import Icon from './Icon.svelte';
 
 	let { stretch }: { stretch: StretchPublic } = $props();
@@ -50,6 +51,12 @@
 			<li class="flex gap-2">
 				<Icon name="thermometer" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
 				<span>{m.surface_temperature()}: {formatTemperature(stretch.temperature)}</span>
+			</li>
+		{/if}
+		{#if stretch.shadow != null}
+			<li class="flex gap-2">
+				<Icon name="shadow" class="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+				<span>{m.shadow()}: {formatShadow(stretch.shadow)}</span>
 			</li>
 		{/if}
 		{#if stretch.mean_slope != null}

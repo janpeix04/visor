@@ -220,6 +220,10 @@ export type StretchPublic = {
 	 */
 	temperature?: number | null;
 	/**
+	 * Shadow
+	 */
+	shadow?: number | null;
+	/**
 	 * Mean Slope
 	 */
 	mean_slope?: number | null;

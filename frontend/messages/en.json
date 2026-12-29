@@ -88,5 +88,6 @@
 	"surface_temperature": "Surface temperature",
 	"slope": "Slope",
 	"mean_slope": "Mean slope",
+	"shadow": "Shadow",
 	"elevation_difference": "Elevation difference"
 }

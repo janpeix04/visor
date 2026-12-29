@@ -9,6 +9,7 @@
 	import EquipmentLayer from './EquipmentLayer.svelte';
 	import StretchLayer from './StretchLayer.svelte';
 	import SlopeLayer from './SlopeLayer.svelte';
+	import ShadowLayer from './ShadowLayer.svelte';
 	import TemperatureLayer from './TemperatureLayer.svelte';
 
 	let {
@@ -102,6 +103,8 @@
 			<BaseMapLayer {map} />
 			<TemperatureLayer {map} season="winter" />
 			<TemperatureLayer {map} season="summer" />
+			<ShadowLayer {map} season="winter" />
+			<ShadowLayer {map} season="summer" />
 			<SlopeLayer {map} />
 			<StretchLayer {map} />
 			<EquipmentLayer {map} />

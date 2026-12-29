@@ -88,5 +88,6 @@
 	"surface_temperature": "Temperatura superficial",
 	"slope": "Pendiente",
 	"mean_slope": "Pendiente media",
+	"shadow": "Sombra",
 	"elevation_difference": "Desnivel"
 }
