@@ -85,5 +85,8 @@
 	"owner_state": "Administración General del Estado",
 	"street_stretch": "Tramo de calle",
 	"lanes_count": "Carriles: {count}",
-	"surface_temperature": "Temperatura superficial"
+	"surface_temperature": "Temperatura superficial",
+	"slope": "Pendiente",
+	"mean_slope": "Pendiente media",
+	"elevation_difference": "Desnivel"
 }

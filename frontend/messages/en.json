@@ -85,5 +85,8 @@
 	"owner_state": "State administration",
 	"street_stretch": "Street stretch",
 	"lanes_count": "Lanes: {count}",
-	"surface_temperature": "Surface temperature"
+	"surface_temperature": "Surface temperature",
+	"slope": "Slope",
+	"mean_slope": "Mean slope",
+	"elevation_difference": "Elevation difference"
 }

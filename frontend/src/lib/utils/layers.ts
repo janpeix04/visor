@@ -1,5 +1,6 @@
 import { categoryLabels, categoryStyles } from '#lib/utils/equipments.ts';
 import { temperatureBinLabel, temperatureBins } from '#lib/utils/temperatures.ts';
+import { slopeBinLabel, slopeBins } from '#lib/utils/slopes.ts';
 import { trafficColors, trafficLabels, type TrafficCategory } from '#lib/utils/stretches.ts';
 import type { IconName } from '#lib/utils/icons.ts';
 import type { EquipmentCategory } from '#lib/client/index.ts';
@@ -47,6 +48,17 @@ export const layerDefinitions: LayerDefinition[] = [
 			id,
 			label: trafficLabels[id as TrafficCategory],
 			color
+		}))
+	},
+	{
+		id: 'slope',
+		season: 'all-year',
+		label: () => m.slope(),
+		icon: 'slope',
+		categories: slopeBins.map((bin) => ({
+			id: bin.id,
+			label: () => slopeBinLabel(bin),
+			color: bin.color
 		}))
 	},
 	...(['winter', 'summer'] as const).map(temperatureLayer)

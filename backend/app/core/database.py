@@ -13,10 +13,12 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
 from app.crud.equipment import create_equipments, get_equipments
+from app.crud.slope import create_slopes, get_slopes
 from app.crud.stretch import create_stretches, get_stretches
 from app.crud.temperature import create_temperatures, get_temperatures
 from app.models.equipment import Equipment
 from app.models.season import Season
+from app.models.slope import Slope
 from app.models.stretch import Stretch
 from app.models.temperature import Temperature
 from app.schemas.equipments import EquipmentCategory, EquipmentType
@@ -178,6 +180,38 @@ async def _read_temperatures(
     return temperatures
 
 
+async def _read_slopes(session: AsyncSession, shp_path: Path) -> list[Slope]:
+    """One Slope per stretch of the shapefile, linked through id_tramo.
+
+    Features without elevation data (SIN_DATOS: zero length, zero slope) are
+    skipped, so those stretches simply have no slope.
+    """
+    stretch_ids = {
+        source_id: id_
+        for source_id, id_ in (
+            await session.exec(select(Stretch.source_id, Stretch.id))
+        ).all()
+    }
+
+    slopes: list[Slope] = []
+    with shapefile.Reader(str(shp_path), encoding="utf-8") as reader:
+        for rec in reader.iterRecords():
+            stretch_id = stretch_ids.get(int(rec["id_tramo"]))
+            method = (rec["METODO_P"] or "").strip()
+            if stretch_id is None or method == "SIN_DATOS":
+                continue
+            slopes.append(
+                Slope(
+                    stretch_id=stretch_id,
+                    mean_slope=float(rec["PEND_MEDIA"]),
+                    max_slope=float(rec["PEND_MAX"]),
+                    elevation_difference=float(rec["DESNIVEL"]),
+                    method=method,
+                )
+            )
+    return slopes
+
+
 async def init_bd(session: AsyncSession):
     """Seed each table from its shapefile when it is empty."""
     if not await get_equipments(session, limit=1):
@@ -188,3 +222,5 @@ async def init_bd(session: AsyncSession):
         await create_temperatures(
             session, await _read_temperatures(session, settings.TEMPERATURES_SHP)
         )
+    if not await get_slopes(session, limit=1):
+        await create_slopes(session, await _read_slopes(session, settings.SLOPES_SHP))
